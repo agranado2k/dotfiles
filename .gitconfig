@@ -1,0 +1,14 @@
+# This is Git's per-user configuration file.
+[user]
+	name = Arthur Granado
+	email = agranado2k@gmail.com
+	signingkey = C1ED87C80FB4738C
+# Please adapt and uncomment the following lines:
+#	name = Arthur Granado
+#	email = agranado2k@gmail.com
+[commit]
+	gpgsign = true
+[pull]
+	rebase = true
+[tag]
+	gpgSign = true

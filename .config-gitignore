@@ -1,0 +1,55 @@
+# Dotfiles gitignore — whitelist approach
+# Ignore everything, then selectively unignore tracked files
+
+*
+
+# Shell
+!.zshrc
+!.zprofile
+!.fzf.zsh
+
+# Shell modules (non-secret)
+!.zshrc.d/
+.zshrc.d/*
+!.zshrc.d/nvm.zsh.after
+!.zshrc.d/pyenv.zsh.after
+!.zshrc.d/placeholder.zsh.after
+!.zshrc.d/secrets.zsh.template
+
+# Git
+!.gitconfig
+!.gitignore_global
+
+# Tmux
+!.tmux.conf
+
+# Neovim (LazyVim)
+!.config/
+.config/*
+!.config/nvim/
+!.config/nvim/**
+
+# Kitty
+!.config/kitty/
+!.config/kitty/**
+
+# Zellij (config only, not backups)
+!.config/zellij/
+.config/zellij/*
+!.config/zellij/config.kdl
+
+# GitHub CLI (not hosts.yml — contains tokens)
+!.config/gh/
+.config/gh/*
+!.config/gh/config.yml
+
+# Lazygit
+!.config/lazygit/
+.config/lazygit/*
+!.config/lazygit/config.yml
+
+# Meta
+!Brewfile
+!.bootstrap.sh
+!README.md
+!.config-gitignore
