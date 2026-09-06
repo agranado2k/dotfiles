@@ -1,0 +1,13 @@
+# Arch Linux packages from the AUR — installed with yay by .bootstrap.sh.
+# These are slower (source builds) and occasionally break; failures are
+# non-fatal in the bootstrap script.
+
+google-cloud-cli          # brew cask: gcloud-cli
+ngrok                     # brew cask: ngrok
+mongodb-atlas-cli-bin     # brew: mongodb-atlas-cli
+tilt-bin                  # brew: tilt
+
+# --- No Linux equivalent (macOS-only in Brewfile) ---
+# orbstack   -> use docker / podman instead
+# devutils   -> no direct equivalent
+# warp       -> warp-terminal (AUR) if you want it

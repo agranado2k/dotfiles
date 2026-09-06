@@ -1,0 +1,47 @@
+# Arch Linux packages (official repos) — the pacman counterpart to Brewfile.
+# Installed by .bootstrap.sh:  sudo pacman -S --needed - < Archfile
+# One package per line; # comments and blank lines ignored.
+
+# --- Shell ---
+zsh
+zsh-completions
+
+# --- Core CLI ---
+curl
+fzf
+fd
+jq
+lazygit
+neovim
+thefuck
+tig
+tree
+psmisc            # provides pstree
+ripgrep
+git-delta
+
+# --- Git & Security ---
+github-cli        # brew: gh
+gnupg
+pinentry          # brew: pinentry-mac
+1password-cli
+
+# --- Languages & Runtimes ---
+nvm
+pyenv
+python
+
+# --- Cloud & Infra ---
+aws-cli-v2        # brew: awscli
+helm
+kubectl           # brew: kubernetes-cli
+terraform         # brew: hashicorp/tap/terraform
+inetutils         # provides telnet
+
+# --- Terminal & Multiplexers ---
+kitty
+zellij
+tmux
+
+# --- Libraries ---
+qpdf

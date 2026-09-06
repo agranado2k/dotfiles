@@ -2,6 +2,12 @@
 
 Personal dotfiles managed with a [bare git repo](https://www.atlassian.com/git/tutorials/dotfiles).
 
+Supported platforms: **macOS** (Homebrew) and **Arch Linux** (pacman + AUR).
+Shell config is OS-aware — the same `.zshrc` works on both.
+
+> Setting this up with an AI agent? Point it at [`INSTALL.md`](INSTALL.md),
+> which documents the install step by step along with the pitfalls.
+
 ## Quick Start (New Machine)
 
 ```bash
@@ -36,7 +42,34 @@ config push
 - **Kitty**: `.config/kitty/`
 - **Zellij**: `.config/zellij/config.kdl`
 - **GitHub CLI**: `.config/gh/config.yml`
-- **Meta**: `Brewfile`, `.bootstrap.sh`, `README.md`, `.config-gitignore`
+- **Meta**: `Brewfile`, `Archfile`, `Archfile.aur`, `.bootstrap.sh`, `README.md`, `INSTALL.md`, `.config-gitignore`
+
+## Packages
+
+| Platform | Manifest | Installed with |
+|----------|----------|----------------|
+| macOS | `Brewfile` | `brew bundle` |
+| Arch Linux | `Archfile` | `pacman -S --needed` |
+| Arch Linux (AUR) | `Archfile.aur` | `yay -S --needed` |
+
+Keep the manifests in sync when adding a tool. Names differ across platforms:
+`gh`/`github-cli`, `awscli`/`aws-cli-v2`, `kubernetes-cli`/`kubectl`,
+`pstree`/`psmisc`, `telnet`/`inetutils`, `pinentry-mac`/`pinentry`.
+
+## Commit signing
+
+`.gitconfig` sets `commit.gpgsign = true` but intentionally carries no signing
+key — that is per-machine. Provide one in `~/.gitconfig.local` (untracked,
+pulled in by the `[include]` at the end of `.gitconfig`), otherwise every
+commit fails.
+
+- **macOS**: GPG key `C1ED87C80FB4738C` — `gpg --import <private-key-file>`
+- **Linux boxes without that key**: SSH signing with `~/.ssh/id_ed25519.pub`
+
+See [`INSTALL.md`](INSTALL.md) § 7 for the exact config for either option.
+
+Anything else machine-specific — pinentry, work identities — goes in
+`~/.gitconfig.local` too.
 
 ## Secrets
 

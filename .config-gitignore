@@ -29,9 +29,11 @@
 !.config/nvim/
 !.config/nvim/**
 
-# Kitty
+# Kitty (shared config only — local.conf and saved sessions are machine-specific)
 !.config/kitty/
 !.config/kitty/**
+.config/kitty/local.conf
+.config/kitty/sessions/
 
 # Zellij (config only, not backups)
 !.config/zellij/
@@ -50,6 +52,9 @@
 
 # Meta
 !Brewfile
+!Archfile
+!Archfile.aur
 !.bootstrap.sh
 !README.md
+!INSTALL.md
 !.config-gitignore

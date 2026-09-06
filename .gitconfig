@@ -2,7 +2,8 @@
 [user]
 	name = Arthur Granado
 	email = agranado2k@gmail.com
-	signingkey = C1ED87C80FB4738C
+	# Signing key is per-machine (GPG on some, SSH on others).
+	# Set it in ~/.gitconfig.local — see [include] at the bottom.
 # Please adapt and uncomment the following lines:
 #	name = Arthur Granado
 #	email = agranado2k@gmail.com
@@ -12,3 +13,8 @@
 	rebase = true
 [tag]
 	gpgSign = true
+
+# Machine-local overrides: signing key, gpg.format, pinentry, work identities.
+# Not tracked by the dotfiles repo. Must be last so it wins.
+[include]
+	path = ~/.gitconfig.local
